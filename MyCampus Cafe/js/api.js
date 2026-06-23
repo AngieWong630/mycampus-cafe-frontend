@@ -1,5 +1,5 @@
 const API_CONFIG = {
-  BASE_URL: "http://localhost/mycampus-cafe-slim-api/public/api"
+  BASE_URL: "https://mycampuscafe42.infinityfreeapp.com/public/api",
 };
 
 function getToken() {
@@ -17,13 +17,13 @@ function clearToken() {
 function authHeaders() {
   return {
     "Content-Type": "application/json",
-    "Authorization": "Bearer " + getToken()
+    Authorization: "Bearer " + getToken(),
   };
 }
 
 function publicHeaders() {
   return {
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
   };
 }
 
