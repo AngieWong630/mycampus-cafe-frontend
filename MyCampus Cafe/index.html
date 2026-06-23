@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <title>MyCampus Café SPA</title>
+  </head>
+
+  <body>
+    <div id="app">
+      <h2>MyCampus Cafe Menu</h2>
+
+      <h3>Staff Login</h3>
+
+      <form @submit.prevent="loginStaff">
+        <input v-model="loginForm.username" placeholder="Username" required />
+        <input
+          v-model="loginForm.password"
+          type="password"
+          placeholder="Password"
+          required
+        />
+        <button type="submit">Login</button>
+      </form>
+
+      <p v-if="token">Logged in successfully</p>
+  
+      <form @submit.prevent="addMenu">
+        <input v-model="newMenu.menu_name" placeholder="Menu name" required />
+        <input v-model="newMenu.category" placeholder="Category" required />
+        <input
+          v-model="newMenu.price"
+          type="number"
+          step="0.01"
+          placeholder="Price"
+          required
+        />
+
+        <select v-model="newMenu.availability">
+          <option>Available</option>
+          <option>Unavailable</option>
+        </select>
+
+        <button type="submit">Add Menu</button>
+      </form>
+
+      <div v-if="editingMenu">
+        <h3>Edit Menu</h3>
+
+        <form @submit.prevent="updateMenu">
+          <input v-model="editingMenu.menu_name" required />
+          <input v-model="editingMenu.category" required />
+          <input
+            v-model="editingMenu.price"
+            type="number"
+            step="0.01"
+            required
+          />
+
+          <select v-model="editingMenu.availability">
+            <option>Available</option>
+            <option>Unavailable</option>
+          </select>
+
+          <button type="submit">Update</button>
+          <button type="button" @click="cancelEdit">Cancel</button>
+        </form>
+      </div>
+
+      <div v-for="item in menuItems" :key="item.menu_id" class="menu-card">
+        <h3>{{ item.menu_name }}</h3>
+        <p>Category: {{ item.category }}</p>
+        <p>Price: RM {{ item.price }}</p>
+        <p>Status: {{ item.availability }}</p>
+
+        <button @click="deleteMenu(item.menu_id)">Delete</button>
+        <button @click="editMenu(item)">Edit</button>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/api.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
